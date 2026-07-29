@@ -1,0 +1,105 @@
+.footer {
+  position: relative;
+  display: flex;
+  padding: 5.2083vw 1.1458vw 7.8125vw;
+  color: var(--color-dark);
+  font-size: 0.8333vw;
+  line-height: 1.0417vw;
+  will-change: transform;
+}
+
+.footer:global(.is-visible) {
+  transform: translate3d(0, 0, 0);
+}
+
+.divider {
+  display: none;
+}
+
+.logo {
+  width: 49.375vw;
+  font-size: 3.125vw;
+  line-height: 2.4545vw;
+  letter-spacing: -0.02em;
+}
+
+.footer nav:first-of-type {
+  position: relative;
+  width: 16.4583vw;
+  padding-bottom: 1.6667vw;
+}
+
+.footer nav:last-of-type {
+  position: relative;
+  width: 16.4583vw;
+  padding-bottom: 1.6667vw;
+}
+
+.footer span {
+  width: 16.4583vw;
+}
+
+.footer a {
+  position: relative;
+  display: table;
+  width: fit-content;
+  overflow: hidden;
+}
+
+.footer nav a + a {
+  margin-top: 0.1042vw;
+}
+
+.footer a::before,
+.footer a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0.1vw;
+  left: 0;
+  border-bottom: 1.34px solid currentColor;
+  transform: translate3d(102%, 0, 0);
+}
+
+.footer a::before {
+  opacity: 0;
+  transform: translate3d(-102%, 0, 0);
+}
+
+.footer a:hover::before {
+  opacity: 1;
+  transition: transform 800ms var(--ease-out);
+  transform: translate3d(0, 0, 0);
+}
+
+.footer a:hover::after {
+  opacity: 0;
+  transition: none;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 1000px) {
+  .footer {
+    padding: 16vw 2.6667vw;
+    justify-content: space-between;
+    font-size: 2.9333vw;
+    line-height: 3.2vw;
+  }
+
+  .logo {
+    width: 18.6667vw;
+    font-size: 8vw;
+    line-height: 6.3747vw;
+  }
+
+  .footer nav:first-of-type,
+  .footer span {
+    display: none;
+  }
+
+  .footer nav:last-of-type {
+    width: calc(50% - 1.3333vw);
+    padding-bottom: 4.2667vw;
+    line-height: 6.6667vw;
+  }
+}

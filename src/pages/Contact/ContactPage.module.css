@@ -1,0 +1,108 @@
+.page {
+  min-height: 100vh;
+  padding: 9.5833vw 16.5625vw;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.panel {
+  min-height: 68vw;
+  padding: 1.0417vw 1.0417vw 6.25vw;
+  background: #fff;
+}
+
+.panel h1 {
+  margin-left: 16.4583vw;
+  padding-bottom: 7.3958vw;
+  border-bottom: 2px solid #000;
+  font-size: 3.125vw;
+  font-weight: 400;
+  line-height: 3.125vw;
+}
+
+.panel form {
+  margin-left: 16.4583vw;
+}
+
+.panel label {
+  position: relative;
+  display: flex;
+  margin-top: 1.1458vw;
+  padding-bottom: 1.1458vw;
+  border-bottom: 2px solid #000;
+}
+
+.panel label span {
+  width: 32.9167vw;
+}
+
+.panel input,
+.panel textarea {
+  width: 15.4167vw;
+  border: 0;
+  outline: 0;
+  color: #000;
+  font: inherit;
+  background: transparent;
+}
+
+.panel textarea {
+  height: 10.9375vw;
+  resize: none;
+}
+
+.panel button {
+  position: relative;
+  margin-top: 3.0208vw;
+  height: 1.5625vw;
+  cursor: pointer;
+  transform: translate3d(var(--mag-x, 0), var(--mag-y, 0), 0);
+}
+
+.panel button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0.1042vw;
+  background: #000;
+}
+
+.panel > a {
+  display: table;
+  margin-top: 7.8125vw;
+  font-size: 10.4167vw;
+  line-height: 9.375vw;
+}
+
+@media (max-width: 1000px) {
+  .page {
+    padding: 20vw 2.6667vw;
+  }
+
+  .panel {
+    padding: 4vw;
+  }
+
+  .panel h1,
+  .panel form {
+    margin-left: 0;
+  }
+
+  .panel h1,
+  .panel > a {
+    font-size: 12vw;
+    line-height: 11vw;
+  }
+
+  .panel label {
+    display: block;
+    margin-top: 6vw;
+  }
+
+  .panel input,
+  .panel textarea {
+    width: 100%;
+    margin-top: 3vw;
+  }
+}

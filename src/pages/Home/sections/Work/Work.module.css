@@ -1,0 +1,265 @@
+.section {
+  position: relative;
+  padding: 5.2083vw 1.1458vw;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.intro {
+  display: flex;
+  align-items: flex-start;
+}
+
+.intro h2 {
+  width: 16.4583vw;
+  padding-top: 0.5208vw;
+  font-size: 10.4167vw;
+  font-weight: 400;
+  line-height: 9.375vw;
+  letter-spacing: -0.02em;
+}
+
+.intro h2 span {
+  display: inline-block;
+  margin-left: 0.2vw;
+  color: var(--color-red);
+  font-size: 0.24em;
+  vertical-align: top;
+  transform: translateY(0.9vw);
+}
+
+.intro p {
+  width: 31.875vw;
+  margin-left: 42.1875vw;
+  font-size: 3.125vw;
+  line-height: 3.125vw;
+}
+
+.years {
+  display: none;
+}
+
+.list {
+  margin-left: 16.4583vw;
+  padding-top: 8.8542vw;
+  perspective: 90vw;
+}
+
+.list li {
+  position: relative;
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  border-top: 1.34px solid var(--color-dark);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1000ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.list li:global(.is-visible)::before {
+  transform: scaleX(1);
+}
+
+.list li:last-child::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-bottom: 1.34px solid var(--color-dark);
+}
+
+.card {
+  position: relative;
+  height: 15.4167vw;
+  display: flex;
+  padding-top: 1.6146vw;
+  padding-bottom: 1.5104vw;
+  color: var(--color-dark);
+  transform: perspective(90vw) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+  transition: transform 650ms var(--ease-out);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.no {
+  width: 16.4583vw;
+  transition: color 250ms var(--ease-soft);
+  will-change: color;
+}
+
+.info {
+  width: 32.9167vw;
+}
+
+.role {
+  display: block;
+  width: 15.4167vw;
+  transition: color 250ms var(--ease-soft);
+  will-change: color;
+}
+
+.awards {
+  display: block;
+  margin-top: 0.1042vw;
+  overflow: hidden;
+  color: var(--color-red);
+  font-size: 0.8333vw;
+  line-height: 0.8333vw;
+  letter-spacing: -0.02em;
+}
+
+.awards span {
+  display: block;
+  opacity: 0;
+  transform: translate3d(0, 150%, 0);
+  transition: opacity 250ms var(--ease-soft), transform 250ms var(--ease-soft);
+  will-change: opacity, transform;
+}
+
+.name {
+  width: 16.4583vw;
+  padding-right: 2.6667vw;
+}
+
+.name strong {
+  display: block;
+  color: var(--color-red);
+  font-size: 1.5625vw;
+  font-weight: 400;
+  line-height: 1.5625vw;
+}
+
+.name em {
+  display: block;
+  margin-top: 0.1042vw;
+  color: var(--color-dark);
+  font-size: 0.8333vw;
+  font-style: normal;
+  line-height: 1.0417vw;
+}
+
+.thumb {
+  position: relative;
+  width: 15.4167vw;
+  height: 15.4167vw;
+  margin-top: -1.6146vw;
+  overflow: hidden;
+  background: #d4d4d2;
+  clip-path: inset(0);
+  transform: translate3d(var(--hover-x, 0), var(--hover-y, 0), 3vw);
+  transition: transform 800ms var(--ease-out), clip-path 800ms var(--ease-out);
+  will-change: transform, clip-path;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(var(--home-bw, 1));
+  transform: scale(calc(1.001 + var(--home-kin, 0) * 0.07));
+  transition: filter 800ms var(--ease-out), transform 800ms var(--ease-out), clip-path 800ms var(--ease-out);
+  will-change: filter, transform;
+}
+
+.card:hover .no,
+.card:hover .role {
+  color: var(--color-red);
+}
+
+.card:hover .awards span {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-duration: 1000ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.card:hover .awards span:nth-child(1) {
+  transition-delay: 0ms;
+}
+
+.card:hover .awards span:nth-child(2) {
+  transition-delay: 70ms;
+}
+
+.card:hover .awards span:nth-child(3) {
+  transition-delay: 140ms;
+}
+
+.card:hover .awards span:nth-child(4) {
+  transition-delay: 210ms;
+}
+
+.card:hover .thumb {
+  clip-path: inset(4% round 0.25vw);
+}
+
+@media (max-width: 1000px) {
+  .section {
+    padding: 13.3333vw 2.6667vw 0;
+  }
+
+  .intro {
+    display: flex;
+  }
+
+  .intro h2 {
+    width: 26.6667vw;
+    font-size: 16vw;
+    line-height: 13.3333vw;
+  }
+
+  .intro p {
+    width: 68.1333vw;
+    margin-left: 0;
+    font-size: 8vw;
+    line-height: 8vw;
+  }
+
+  .list {
+    margin-left: 0;
+    padding-top: 14.6667vw;
+  }
+
+  .card {
+    height: 31.6vw;
+    padding-top: 2.8vw;
+    padding-bottom: 2.5333vw;
+  }
+
+  .no {
+    width: 26.6667vw;
+  }
+
+  .info {
+    display: none;
+  }
+
+  .name {
+    width: 36.4vw;
+    padding-right: 2vw;
+  }
+
+  .name strong {
+    font-size: 4vw;
+    line-height: 4.5333vw;
+  }
+
+  .name em {
+    font-size: 2.9333vw;
+    line-height: 3.2vw;
+  }
+
+  .thumb {
+    width: 31.6vw;
+    height: 31.6vw;
+    margin-top: -2.8vw;
+    margin-left: auto;
+  }
+}

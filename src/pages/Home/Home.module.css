@@ -1,0 +1,81 @@
+.pageShell {
+  position: relative;
+  opacity: 0;
+  transform: translate3d(0, 3vw, 0);
+  transition: opacity 900ms var(--ease-out), transform 1200ms var(--ease-out);
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-paper);
+  background: var(--color-dark);
+  font-size: 0.8333vw;
+  line-height: 1.0417vw;
+  pointer-events: none;
+  transition: clip-path 1200ms var(--ease-out), opacity 1200ms var(--ease-out);
+  clip-path: inset(0);
+}
+
+.loader span {
+  display: block;
+  transform: translate3d(0, 110%, 0);
+  animation: loaderNumber 900ms 120ms var(--ease-out) both;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 900;
+  width: 1.45vw;
+  height: 1.45vw;
+  margin: -0.725vw 0 0 -0.725vw;
+  border: 1px solid var(--color-red);
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0) scale(var(--cursor-scale, 1));
+  transition: opacity 300ms var(--ease-soft), transform 220ms var(--ease-soft);
+}
+
+@keyframes loaderNumber {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+:global(body.is-loaded) .pageShell {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+:global(body.is-loaded) .loader {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+}
+
+:global(body.has-pointer) .cursor {
+  opacity: 1;
+}
+
+:global(body.is-linking) .cursor {
+  --cursor-scale: 2.6;
+  background: var(--color-red);
+}
+
+@media (max-width: 1000px), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+
+  .loader {
+    font-size: 2.9333vw;
+    line-height: 3.2vw;
+  }
+}

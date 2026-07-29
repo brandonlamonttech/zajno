@@ -1,0 +1,205 @@
+.hero {
+  position: relative;
+  padding: 9.5833vw 1.1458vw 0;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.brand {
+  position: relative;
+  height: 37.9167vw;
+  display: flex;
+  padding-top: 1.3021vw;
+  color: var(--color-dark);
+  font-size: 21.5vw;
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  overflow: hidden;
+}
+
+.brand span {
+  display: block;
+  transform: translate3d(0, 115%, 0) rotate(5deg);
+  transform-origin: left bottom;
+  transition: color 500ms var(--ease-soft), text-shadow 500ms var(--ease-soft), transform 1400ms var(--ease-out);
+  transition-delay: calc(240ms + var(--i) * 70ms);
+  will-change: transform;
+}
+
+.brand span:last-child {
+  font-size: 0.44em;
+  transform-origin: left top;
+}
+
+.brand:global(.is-visible) span {
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+:global(body.home-hero-hover) .brand span {
+  color: var(--color-red);
+  text-shadow: 0.045em 0 0 rgba(26, 26, 26, 0.88), -0.035em 0 0 rgba(255, 57, 40, 0.28);
+}
+
+.image {
+  position: relative;
+  height: 46.9792vw;
+  background: #101010;
+  overflow: hidden;
+  clip-path: inset(8% 0 8% 0);
+  transform: translate3d(0, var(--parallax-y, 0), 0);
+  animation: imageOpen 1400ms 260ms var(--ease-out) both;
+  will-change: clip-path, transform;
+}
+
+.image img {
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(var(--home-bw, 1));
+  transform: scale(calc(var(--scroll-scale, 1.001) + var(--home-kin, 0) * 0.07)) skewY(calc(var(--scroll-skew, 0deg) + var(--home-kin, 0) * 0.6deg));
+  transform-origin: center center;
+  transition: filter 700ms var(--ease-out), transform 180ms linear;
+  will-change: transform;
+}
+
+.showreel {
+  position: absolute;
+  top: 56.5625vw;
+  left: 44.2708vw;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  cursor: pointer;
+  color: #fff;
+  font-size: 1.5625vw;
+  line-height: 1.5625vw;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(var(--mag-x, 0), var(--mag-y, 0), 0);
+  transition: opacity 300ms var(--ease-soft), transform 700ms var(--ease-out);
+}
+
+.playIcon {
+  position: relative;
+  width: 5.2083vw;
+  height: 5.2083vw;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform 1000ms var(--ease-out);
+}
+
+:global(body.home-showreel-visible) .showreel {
+  opacity: 1;
+  pointer-events: all;
+}
+
+:global(body.home-showreel-visible) .playIcon {
+  transform: scale(1);
+}
+
+:global(body.home-showreel-visible.home-showreel-hover) .playIcon {
+  transform: scale(0.92);
+}
+
+.playIcon::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 0.25vw;
+  border-top: 0.45vw solid transparent;
+  border-bottom: 0.45vw solid transparent;
+  border-left: 0.78vw solid var(--color-dark);
+}
+
+.showreel span:nth-child(2) {
+  margin-left: 1.0417vw;
+  overflow: hidden;
+  transform: translate3d(0, 110%, 0);
+  transition: transform 1000ms 100ms var(--ease-out);
+}
+
+.showreel span:last-child {
+  display: block;
+  margin-left: 0;
+  font-size: 0.7292vw;
+  line-height: 1.0417vw;
+  overflow: hidden;
+  transform: translate3d(0, 110%, 0);
+  transition: transform 1000ms 200ms var(--ease-out);
+}
+
+:global(body.home-showreel-visible) .showreel span:nth-child(2),
+:global(body.home-showreel-visible) .showreel span:last-child {
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes imageOpen {
+  from {
+    clip-path: inset(50% 0 50% 0);
+    transform: scale(1.12);
+  }
+
+  to {
+    clip-path: inset(0);
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    padding: 13.3333vw 2.6667vw 0;
+  }
+
+  .brand {
+    height: auto;
+    margin-top: 2.9333vw;
+    padding-top: 0;
+    font-size: 26.6667vw;
+    line-height: 24vw;
+  }
+
+  .image {
+    height: 89.8667vw;
+    margin-top: 4.6667vw;
+  }
+
+  .showreel {
+    top: 58%;
+    left: 24vw;
+    font-size: 4vw;
+    line-height: 4.5333vw;
+  }
+
+  .playIcon {
+    width: 13.3333vw;
+    height: 13.3333vw;
+  }
+
+  .showreel span:last-child {
+    font-size: 2.1333vw;
+    line-height: 2.6667vw;
+  }
+
+  .playIcon::before {
+    margin-left: 0.8vw;
+    border-top-width: 1.2vw;
+    border-bottom-width: 1.2vw;
+    border-left-width: 2vw;
+  }
+}

@@ -1,0 +1,153 @@
+.page {
+  padding: 9.5833vw 1.1458vw 0;
+}
+
+.hero h1,
+.cta a {
+  max-width: 86vw;
+  font-size: 10.4167vw;
+  font-weight: 400;
+  line-height: 9.375vw;
+  letter-spacing: -0.02em;
+}
+
+.hero {
+  overflow: hidden;
+}
+
+.hero h1 {
+  transform: translate3d(0, 115%, 0);
+  transition: transform 1300ms var(--ease-out);
+}
+
+.hero:global(.is-visible) h1 {
+  transform: translate3d(0, 0, 0);
+}
+
+.head,
+.row,
+.overlay {
+  display: grid;
+  grid-template-columns: 31.8229vw 32.8125vw 24.6875vw 9.4792vw;
+}
+
+.list {
+  margin-top: 10.4167vw;
+  border-top: 1.34px solid var(--color-dark);
+}
+
+.head {
+  padding-top: 3.75vw;
+  font-size: 0.7292vw;
+  line-height: 1.0417vw;
+}
+
+.row {
+  position: relative;
+  padding: 0.2604vw 0;
+  font-size: 1.6667vw;
+  font-weight: 700;
+  line-height: 2.0833vw;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  pointer-events: none;
+}
+
+.overlay span {
+  position: relative;
+  padding-left: 0.4167vw;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 800ms var(--ease-out);
+}
+
+.overlay span::before {
+  content: "";
+  position: absolute;
+  inset: 0 0.2083vw 0 0;
+  z-index: -1;
+  background: var(--color-red);
+}
+
+.row:hover .overlay span {
+  clip-path: inset(0);
+}
+
+.detailIntro,
+.stats {
+  display: grid;
+  grid-template-columns: 48.4375vw 1fr;
+  gap: 1.0417vw;
+  padding-top: 7.9688vw;
+}
+
+.detailIntro h2,
+.detailIntro p,
+.stats h2,
+.stats li {
+  font-size: 1.5625vw;
+  font-weight: 700;
+  line-height: 1.5625vw;
+  letter-spacing: -0.02em;
+}
+
+.stats h2,
+.stats li {
+  color: var(--color-red);
+  font-size: 3.125vw;
+  line-height: 3.125vw;
+}
+
+.cta {
+  padding: 10vw 0 6.25vw;
+}
+
+.cta a {
+  display: inline-flex;
+  color: var(--color-dark);
+}
+
+@media (max-width: 1000px) {
+  .page {
+    padding: 13.3333vw 2.6667vw 0;
+  }
+
+  .hero h1,
+  .cta a {
+    font-size: 16vw;
+    line-height: 13.3333vw;
+  }
+
+  .head,
+  .row,
+  .overlay,
+  .detailIntro,
+  .stats {
+    grid-template-columns: 26.6667vw 1fr;
+  }
+
+  .head span:nth-child(3),
+  .head span:nth-child(4),
+  .row > span:nth-child(3),
+  .row > span:nth-child(4),
+  .overlay span:nth-child(3),
+  .overlay span:nth-child(4) {
+    display: none;
+  }
+
+  .row {
+    font-size: 6.9333vw;
+    line-height: 7.7333vw;
+  }
+
+  .detailIntro h2,
+  .detailIntro p,
+  .stats h2,
+  .stats li {
+    font-size: 4vw;
+    line-height: 4.5333vw;
+  }
+}

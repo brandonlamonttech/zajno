@@ -1,0 +1,144 @@
+.page {
+  padding: 9.5833vw 1.1458vw 0;
+}
+
+.hero {
+  min-height: 27vw;
+}
+
+.hero h1 {
+  font-size: 10.4167vw;
+  font-weight: 400;
+  line-height: 9.375vw;
+  letter-spacing: -0.02em;
+}
+
+.titleLine {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.titleLine span {
+  display: block;
+  transform: translate3d(0, 115%, 0) rotate(5deg);
+  transition: transform 1300ms var(--ease-out);
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+.hero:global(.is-visible) .titleLine span {
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+.list {
+  position: relative;
+  min-height: calc(100vh - 28.8542vw);
+  padding-bottom: 2.5521vw;
+}
+
+.head,
+.row,
+.overlay {
+  display: grid;
+  grid-template-columns: 24.6875vw 41.1458vw 24.6875vw 7.1875vw;
+  align-items: center;
+}
+
+.head {
+  padding-top: 2.2396vw;
+  border-top: 1.34px solid var(--color-dark);
+  font-size: 0.7292vw;
+  line-height: 1.0417vw;
+}
+
+.row {
+  position: relative;
+  min-height: 2.6042vw;
+  padding: 0.2604vw 0;
+  font-size: 1.6667vw;
+  font-weight: 700;
+  line-height: 2.0833vw;
+  letter-spacing: -0.01em;
+  transform: perspective(90vw) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+  transition: transform 650ms var(--ease-out);
+}
+
+.row img {
+  position: fixed;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 17.1875vw;
+  height: 22.3958vw;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(calc(-50% + var(--hover-x, 0px)), calc(-50% + var(--hover-y, 0px)), 0);
+  clip-path: inset(15% 3%);
+  transition: opacity 300ms var(--ease-soft), clip-path 800ms var(--ease-out), transform 800ms var(--ease-out);
+}
+
+.row:hover img {
+  opacity: 1;
+  clip-path: inset(0);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  pointer-events: none;
+}
+
+.overlay span {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 0.4167vw;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 800ms var(--ease-out);
+}
+
+.overlay span::before {
+  content: "";
+  position: absolute;
+  inset: 0 0.2083vw 0 0;
+  z-index: -1;
+  background: var(--color-red);
+}
+
+.row:hover .overlay span {
+  clip-path: inset(0);
+}
+
+@media (max-width: 1000px) {
+  .page {
+    padding: 13.3333vw 2.6667vw 0;
+  }
+
+  .hero h1 {
+    font-size: 16vw;
+    line-height: 13.3333vw;
+  }
+
+  .head,
+  .row,
+  .overlay {
+    grid-template-columns: 26.6667vw 1fr;
+  }
+
+  .head span:nth-child(3),
+  .head span:nth-child(4),
+  .row > span:nth-of-type(3),
+  .row > span:nth-of-type(4),
+  .overlay span:nth-child(3),
+  .overlay span:nth-child(4) {
+    display: none;
+  }
+
+  .row {
+    font-size: 6.9333vw;
+    line-height: 7.7333vw;
+  }
+}
